@@ -3,13 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Moscow AR</title>
+    <title>Достопримечательности Москвы AR</title>
+
+    <!-- Локальные библиотеки. ПОРЯДОК ВАЖЕН: сначала aframe, потом mindar -->
     <script src="./libs/aframe.min.js"></script>
     <script src="./libs/mindar-image-aframe.prod.js"></script>
-    <style>body { margin: 0; overflow: hidden; }</style>
+
+    <style>body { margin: 0; padding: 0; overflow: hidden; }</style>
+
+    <!-- Скрипт сам измеряет модель и подгоняет её под нужную высоту.
+         Это убирает вечную проблему «угадать scale». -->
     <script>
-        // Компонент: сам подгоняет модель под нужную высоту,
-        // чтобы не угадывать scale. target = высота в единицах сцены.
         AFRAME.registerComponent('fit-to-height', {
             schema: { type: 'number', default: 1 },
             init: function () {
@@ -17,7 +21,7 @@
                 el.addEventListener('model-loaded', function () {
                     var mesh = el.getObject3D('mesh');
                     if (!mesh) return;
-                    var box = new THREE.Box3().setFromObject(mesh);
+                    var box  = new THREE.Box3().setFromObject(mesh);
                     var size = box.getSize(new THREE.Vector3());
                     var maxDim = Math.max(size.x, size.y, size.z);
                     if (maxDim > 0) {
@@ -35,11 +39,11 @@
         vr-mode-ui="enabled: false">
 
         <a-assets>
-            <a-asset-item id="basilModel" src="./models/saint_basils_cathedral.glb"></a-asset-item>
+            <a-asset-item id="basilModel" src="./models/scene.gltf"></a-asset-item>
         </a-assets>
 
-        <!-- Свет: без него PBR-модель невидимая -->
-        <a-light type="ambient" color="#ffffff" intensity="0.7"></a-light>
+        <!-- Свет: без него цветная модель не отрисуется -->
+        <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
         <a-light type="directional" position="1 2 1" intensity="1.2"></a-light>
 
         <a-camera position="0 0 0"></a-camera>
@@ -49,6 +53,7 @@
                 src="#basilModel"
                 position="0 0 0"
                 rotation="-90 0 0"
+                scale="1 1 1"
                 fit-to-height="1.2">
             </a-gltf-model>
         </a-entity>
